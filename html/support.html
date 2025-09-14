@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Support Campaign - CrowdFund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="./index.html" class="logo">CrowdFund</a>
+            <nav>
+                <a href="./index.html">Home</a>
+                <a href="./my-campaigns.html" id="myCampaignsLink" style="display:none">My Campaigns</a>
+                <a href="./login.html" id="authLink">Login</a>
+                <button id="logoutBtn" style="display:none">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="loading" style="display:block">
+            <p>Loading campaign...</p>
+        </div>
+
+        <div id="supportPage" class="support-container" style="display:none">
+            <div class="support-header">
+                <h1>Support This Project</h1>
+                <p>Help bring this amazing project to life!</p>
+            </div>
+
+            <div id="campaignSummary" class="campaign-summary-card">
+                <!-- Campaign summary will be loaded here -->
+            </div>
+
+            <div class="support-form">
+                <form id="supportForm">
+                    <div class="form-section">
+                        <h3>Choose Your Reward</h3>
+                        <div id="rewardsSelection" class="rewards-selection">
+                            <!-- Rewards will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Pledge Amount</h3>
+                        <div class="amount-input-section">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="pledgeAmount" placeholder="Enter amount" min="1" required>
+                        </div>
+                        <div class="amount-presets">
+                            <button type="button" onclick="setAmount(25)">$25</button>
+                            <button type="button" onclick="setAmount(50)">$50</button>
+                            <button type="button" onclick="setAmount(100)">$100</button>
+                            <button type="button" onclick="setAmount(250)">$250</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method selected" data-method="credit-card">
+                                <div class="method-content">
+                                    <span>💳</span>
+                                    <span>Credit Card</span>
+                                </div>
+                            </div>
+                            <div class="payment-method" data-method="paypal">
+                                <div class="method-content">
+                                    <span>🅿️</span>
+                                    <span>PayPal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cardForm" class="form-section">
+                        <h3>Card Details</h3>
+                        <div class="card-form">
+                            <input type="text" placeholder="Card Number" maxlength="16" required>
+                            <div style="display: flex; gap: 1rem;">
+                                <input type="text" placeholder="MM/YY" maxlength="5" required>
+                                <input type="text" placeholder="CVV" maxlength="3" required>
+                            </div>
+                            <input type="text" placeholder="Cardholder Name" required>
+                        </div>
+                    </div>
+
+                    <div id="paypalForm" class="form-section" style="display:none">
+                        <div class="paypal-info">
+                            <div class="paypal-logo">PayPal</div>
+                            <p>You will be redirected to PayPal to complete your payment securely.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-complete-support">
+                        Complete Support
+                    </button>
+
+                    <p class="security-note">
+                         Your payment information is secure and encrypted
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <div id="successPage" class="success-container" style="display:none">
+            <div class="success-animation">
+                <div class="checkmark">✅</div>
+            </div>
+            <div class="success-content">
+                <h1>Thank You for Your Support!</h1>
+                <div class="success-message">
+                    Your pledge has been successfully processed.
+                </div>
+                <div class="success-details">
+                    <div class="detail-item">
+                        <span>Campaign:</span>
+                        <strong id="successCampaignTitle">-</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Amount:</span>
+                        <strong id="successAmount">-</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Reward:</span>
+                        <strong id="successReward">-</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Payment Method:</span>
+                        <strong id="successPayment">-</strong>
+                    </div>
+                </div>
+                <div class="success-actions">
+                    <a href="index.html" class="btn-primary">Back to Home</a>
+                    <a href="my-campaigns.html" class="btn-secondary">My Campaigns</a>
+                </div>
+                <p class="success-note">
+                    You will receive a confirmation email shortly.
+                </p>
+            </div>
+        </div>
+
+        <div id="error" style="display:none">
+            <div style="text-align: center; padding: 3rem;">
+                <h3 style="color: #dc3545;">Error</h3>
+                <p id="errorMessage">Something went wrong.</p>
+                <a href="index.html" class="btn-primary">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/paths.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/support.js"></script>
+</body>
+</html>

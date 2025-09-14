@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Create Campaign - CrowdFund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="./index.html" class="logo">CrowdFund</a>
+            <nav>
+                <a href="./index.html">Home</a>
+                <a href="./my-campaigns.html" id="myCampaignsLink" style="display:none">My Campaigns</a>
+                <a href="./login.html" id="authLink">Login</a>
+                <button id="logoutBtn" style="display:none">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="create-container">
+            <div class="create-header">
+                <h1>Create Your Campaign</h1>
+                <p>Share your project with the world and get funding support!</p>
+            </div>
+
+            <form id="createForm" class="create-form">
+                <div class="form-group">
+                    <label>Campaign Title</label>
+                    <input name="title" type="text" placeholder="Give your project a great title" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="6" placeholder="Tell people about your project..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Funding Goal ($)</label>
+                        <input name="goal" type="number" placeholder="1000" min="100" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline</label>
+                        <input name="deadline" type="date" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">Choose category</option>
+                        <option value="technology">Technology</option>
+                        <option value="art">Art</option>
+                        <option value="music">Music</option>
+                        <option value="film">Film</option>
+                        <option value="games">Games</option>
+                        <option value="food">Food</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="education">Education</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Campaign Image</label>
+                    <input name="image" type="file" accept="image/*" />
+                    <small>Upload an image to make your campaign more attractive (optional)</small>
+                    <div id="imagePreview" style="display:none; margin-top: 1rem;">
+                        <img id="previewImg">
+                    </div>
+                </div>
+
+                <div class="rewards-section">
+                    <h3>Rewards for Backers</h3>
+                    <p>Add rewards to encourage people to support your campaign</p>
+                    
+                    <div id="rewardsContainer">
+                        <div class="reward-item">
+                            <input type="text" placeholder="Reward title (e.g., Early Bird Special)" class="reward-title" required />
+                            <input type="number" placeholder="Amount ($)" class="reward-amount" min="1" required />
+                            <textarea placeholder="Reward description (optional)" class="reward-description" rows="2"></textarea>
+                            <button type="button" onclick="removeReward(this)" class="btn-remove-reward">Remove</button>
+                        </div>
+                    </div>
+                    
+                    <button type="button" onclick="addReward()" class="btn-add-reward">Add Another Reward</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-create-campaign">
+                        <span id="createBtnText">Create Campaign</span>
+                        <span id="createBtnLoading" style="display:none">Creating...</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="message" class="message" style="display:none"></div>
+        </div>
+    </main>
+
+    <script src="../js/paths.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/create.js"></script>
+</body>
+</html>

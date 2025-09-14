@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>CrowdFund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">CrowdFund</a>
+            <nav>
+                <a href="./index.html">Home</a>
+                <a href="./create.html" id="createLink" style="display:none">Create Campaign</a>
+                <a href="./my-campaigns.html" id="myCampaignsLink" style="display:none">My Campaigns</a>
+                <a href="./admin.html" id="adminLink" style="display:none">Admin Panel</a>
+                <a href="./login.html" id="authLink">Login</a>
+                <button id="logoutBtn" style="display:none">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Fund Creative Projects</h1>
+        <p>Discover and support amazing projects from creators around the world.</p>
+
+        <div class="search-box">
+            <form id="searchForm">
+                <input name="q" type="text" placeholder="Search campaigns..." />
+                <select name="category">
+                    <option value="">All Categories</option>
+                    <option value="technology">Technology</option>
+                    <option value="art">Art</option>
+                    <option value="music">Music</option>
+                    <option value="film">Film</option>
+                    <option value="games">Games</option>
+                    <option value="food">Food</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="education">Education</option>
+                </select>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div id="loading" style="display:none">
+            <p>Loading campaigns...</p>
+        </div>
+
+        <div id="campaigns" class="campaigns-grid"></div>
+
+        <div id="empty" style="display:none">
+            <p>No campaigns found.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CrowdFund. Simple crowdfunding platform Created by [Muhammed Saad].</p>
+        </div>
+    </footer>
+
+    <script src="../js/paths.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/index.js"></script>
+</body>
+</html>

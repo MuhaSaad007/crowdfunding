@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Campaign Details - CrowdFund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="./index.html" class="logo">CrowdFund</a>
+            <nav>
+                <a href="./index.html">Back to Home</a>
+                <a href="./my-campaigns.html" id="myCampaignsLink" style="display:none">My Campaigns</a>
+                <a href="./login.html" id="authLink">Login</a>
+                <button id="logoutBtn" style="display:none">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="loading" style="display:block">
+            <p>Loading campaign details...</p>
+        </div>
+
+        <div id="campaignDetails" style="display:none"></div>
+
+        <div id="error" style="display:none">
+            <div style="text-align: center; padding: 3rem; background: white; border-radius: 10px;">
+                <h3 style="color: #dc3545;">Campaign not found</h3>
+                <p style="color: #6c757d;">The campaign you're looking for doesn't exist.</p>
+                <a href="index.html" style="background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px;">Back to Home</a>
+            </div>
+        </div>
+    </main>
+    <script src="../js/paths.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/campaign-details.js"></script>
+</body>
+</html>

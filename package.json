@@ -1,0 +1,13 @@
+{
+  "name": "project_js",
+  "version": "1.0.0",
+  "description": "Simple CrowdFunding Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["crowdfunding", "javascript", "nodejs"],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>My Campaigns - CrowdFund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="./index.html" class="logo">CrowdFund</a>
+            <nav>
+                <a href="./index.html">Home</a>
+                <a href="./create.html">Create Campaign</a>
+                <a href="./my-campaigns.html" class="active">My Campaigns</a>
+                <a href="./login.html" id="authLink">Login</a>
+                <button id="logoutBtn" style="display:none">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="my-campaigns-header">
+            <h1>My Campaigns</h1>
+            <p>Manage your created campaigns</p>
+        </div>
+
+        <div class="campaigns-stats">
+            <div class="stat-card">
+                <span class="stat-number" id="totalCampaigns">0</span>
+                <span class="stat-label">Total Campaigns</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="approvedCampaigns">0</span>
+                <span class="stat-label">Approved</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="pendingCampaigns">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </div>
+
+        <div id="loading" style="display:block">
+            <p>Loading your campaigns...</p>
+        </div>
+
+        <div id="myCampaigns" class="my-campaigns-grid" style="display:none"></div>
+
+        <div id="empty" style="display:none">
+            <div class="empty-state">
+                <h3>No campaigns yet</h3>
+                <p>You haven't created any campaigns yet.</p>
+                <a href="create.html" class="btn-primary">Create Your First Campaign</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/paths.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/my-campaigns.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Panel - CrowdFund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="./index.html" class="logo">CrowdFund</a>
+            <nav>
+                <a href="./index.html">Home</a>
+                <a href="./my-campaigns.html" id="myCampaignsLink" style="display:none">My Campaigns</a>
+                <span id="adminUser">Admin</span>
+                <button id="logoutBtn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-header">
+            <h1>Admin Control Panel</h1>
+            <p>Manage users, campaigns, and pledges</p>
+        </div>
+
+        <div class="admin-tabs">
+            <button id="usersTab" class="active">Users Management</button>
+            <button id="campaignsTab">Campaigns Approval</button>
+            <button id="pledgesTab">Pledges Overview</button>
+        </div>
+
+        <div id="loading" style="display:none">
+            <p>Loading...</p>
+        </div>
+
+        <div id="adminContent"></div>
+    </main>
+
+    <script src="../js/paths.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
